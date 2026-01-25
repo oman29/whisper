@@ -5,7 +5,7 @@ import { Types } from "mongoose";
 
 export async function getChats(req: AuthRequest, res: Response, next: NextFunction) {
   try {
-    const userId = req.userID;
+    const userId = req.userId;
 
     const chats = await Chat.find({ participants: userId })
       .populate("participants", "name email avatar")
@@ -33,7 +33,7 @@ export async function getChats(req: AuthRequest, res: Response, next: NextFuncti
 
 export async function getOrCreateChat(req: AuthRequest, res: Response, next: NextFunction) {
   try {
-    const userId = req.userID;
+    const userId = req.userId;
 const participantId = req.params.participantId as string;
 
     if (!participantId) {

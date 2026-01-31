@@ -5,7 +5,7 @@ import { Chat } from "../models/Chat";
 
 export async function getMessages(req: AuthRequest, res: Response, next: NextFunction) {
   try {
-    const userId = req.userID;
+    const userId = req.userId;
     const { chatId } = req.params;
 
     const chat = await Chat.findOne({

@@ -4,9 +4,9 @@ import { User } from '../models/User';
 export async function getUsers(req:AuthRequest,res:Response,next:NextFunction)
 {
 try {
-    const userID=req.userID;
+    const userId=req.userId;
 
-    const users = await User.find({ _id: { $ne: userID } })
+    const users = await User.find({ _id: { $ne: userId } })
     .select("name email avatar")
     .limit(50)
 
